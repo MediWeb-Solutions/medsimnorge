@@ -1,0 +1,79 @@
+---
+import ButtonLink from '../../components/ButtonLink.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { conferencePages } from '../../data/conferences';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export function getStaticPaths() {
+	return conferencePages.map((conference) => ({
+		params: { slug: conference.slug },
+		props: { conference },
+	}));
+}
+
+interface Props {
+	conference: (typeof conferencePages)[number];
+}
+
+const { conference } = Astro.props;
+const isUpcoming = conference.startDate >= new Date().toISOString().slice(0, 10);
+---
+
+<SiteLayout title={conference.title} description={conference.summary}>
+	<main id="main" class="container section">
+		<p class="breadcrumbs">
+			<a href="/nettverkskonferanser/">Nettverkskonferanser</a> / {conference.title}
+		</p>
+		<PageIntro
+			title={conference.title}
+			description={conference.summary}
+		/>
+		<div class="event-meta" aria-label="Konferansestatus, tid og sted">
+			<span>{isUpcoming ? 'Kommende konferanse' : 'Tidligere konferanse'}</span>
+			<span>{conference.dates}</span>
+			<span>{conference.location}</span>
+		</div>
+		{conference.image && (
+			<figure class="event-image">
+				<img
+					src={conference.image.src}
+					alt={conference.image.alt}
+					width="427"
+					height="201"
+				/>
+			</figure>
+		)}
+		<div class="prose">
+			{conference.sections.map((section) => (
+				<section>
+					<h2>{section.heading}</h2>
+					{section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+				</section>
+			))}
+			{conference.externalLinks?.map((link) => (
+				<p>
+					<a href={link.href} target="_blank" rel="noopener noreferrer">{link.label} (åpnes i ny fane)</a>
+				</p>
+			))}
+		</div>
+		<div style="margin-top: 2.5rem">
+			<ButtonLink href="/nettverkskonferanser/" variant="secondary">Se alle konferanser</ButtonLink>
+		</div>
+	</main>
+</SiteLayout>
+
+<style>
+	.event-image {
+		max-width: 54rem;
+		margin: 0 0 2.5rem;
+		overflow: hidden;
+		border-radius: var(--radius-md);
+		background: var(--color-surface-soft);
+	}
+
+	.event-image img {
+		width: 100%;
+		max-height: 32rem;
+		object-fit: cover;
+	}
+</style>

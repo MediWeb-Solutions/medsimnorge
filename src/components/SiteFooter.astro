@@ -1,0 +1,96 @@
+---
+import { navigation } from '../data/navigation';
+---
+
+<footer class="site-footer">
+	<div class="container footer-inner">
+		<div class="footer-main">
+			<a class="footer-brand" href="/">
+				<img src="/images/medsimnorge-logo.avif" alt="" width="48" height="48" />
+				<span>MedSimNorge</span>
+			</a>
+			<p>Hjemmeside for Styringsgruppen for det nasjonale nettverket for simulering i helsetjenesten.</p>
+		</div>
+		<nav aria-label="Bunnmeny">
+			<ul>
+				{navigation.filter((item) => item.href !== '/').map((item) => (
+					<li><a href={item.href}>{item.label}</a></li>
+				))}
+				<li><a href="/personvern/">Personvernerklæring</a></li>
+			</ul>
+		</nav>
+		<p class="copyright">
+			&copy; {new Date().getFullYear()} <a href="/">MedSimNorge</a>.
+			Hjemmeside av <a href="https://mediweb.no" target="_blank" rel="noopener noreferrer">MediWeb Solutions</a>
+		</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		margin-top: 5rem;
+		border-top: 1px solid var(--color-border);
+		background: var(--color-surface-soft);
+	}
+
+	.footer-inner {
+		display: grid;
+		gap: 1.75rem;
+		padding-top: 3rem;
+		padding-bottom: 1.5rem;
+	}
+
+	.footer-main {
+		max-width: 38rem;
+	}
+
+	.footer-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+		color: var(--color-ink);
+		font-size: 1.4rem;
+		font-weight: 750;
+		letter-spacing: -0.035em;
+	}
+
+	.footer-brand img {
+		width: 3rem;
+		height: 3rem;
+		border-radius: 0.3rem;
+		object-fit: cover;
+	}
+
+	.footer-main p {
+		margin-top: 1rem;
+		color: var(--color-muted);
+		line-height: 1.7;
+	}
+
+	.site-footer nav ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+	}
+
+	.site-footer nav a,
+	.copyright a {
+		color: var(--color-ink-soft);
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.2em;
+	}
+
+	.site-footer nav a:hover,
+	.copyright a:hover {
+		color: var(--color-link);
+		text-decoration-color: currentColor;
+	}
+
+	.copyright {
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--color-border);
+		color: var(--color-muted);
+		font-size: 0.875rem;
+	}
+</style>

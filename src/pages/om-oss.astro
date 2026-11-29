@@ -1,0 +1,174 @@
+---
+import { boardMembers } from '../data/boardMembers';
+import PageIntro from '../components/PageIntro.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Om oss"
+	description="MedSimNorge er styringsgruppen for det nasjonale nettverket for simulering i helsetjenesten."
+>
+	<main id="main" class="container section">
+		<PageIntro
+			title="Et nasjonalt nettverk for helsefaglig simulering"
+			description="MedSimNorge er navnet på styringsgruppen for det nasjonale nettverket for simulering i helsetjenesten."
+		/>
+		<div class="prose">
+			<p>
+				Nettverket samler fagmiljøer som bruker simuleringsbaserte læringsaktiviteter i helsetjenesten
+				og helseutdanningene. Målet er å dele erfaringer, styrke samarbeid og bidra til kvalitet og
+				pasientsikkerhet.
+			</p>
+			<h2>De fire søylene</h2>
+			<p>MedSimNorge ønsker en bred, tverrprofesjonell representasjon fra:</p>
+			<ul>
+				<li>spesialisthelsetjenesten, inkludert prehospitale tjenester</li>
+				<li>primærhelsetjenesten</li>
+				<li>universiteter, høgskoler og andre utdanningsmiljøer</li>
+				<li>andre aktører, som frivillige organisasjoner, stiftelser og Forsvaret</li>
+			</ul>
+		</div>
+
+		<section class="section board-section" aria-labelledby="board-title">
+			<h2 id="board-title" class="section-heading">Menneskene i styringsgruppen 2024–25</h2>
+			<div class="board-grid">
+				{boardMembers.map((member) => (
+					<article class="board-card">
+						<img
+							class="board-photo"
+							src={member.image}
+							alt={member.name}
+							width="96"
+							height="96"
+							loading="lazy"
+							decoding="async"
+						/>
+						<div>
+							<h3>{member.name}</h3>
+							<p class="board-role">{member.role}</p>
+							<p class="board-org">{member.organization}</p>
+							<ul class="board-details">
+								{member.details.map((detail) => <li>{detail}</li>)}
+							</ul>
+							{member.email && <p class="board-contact"><a href={`mailto:${member.email}`}>{member.email}</a></p>}
+							{member.phone && <p class="board-contact">Telefon: {member.phone}</p>}
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="section minutes-section" aria-labelledby="minutes-title">
+			<h2 id="minutes-title" class="section-heading">Referater</h2>
+			<div class="card-grid">
+				<a class="card" href="/documents/referat-arsmote-2025.pdf">
+					<h3>Årsmøtet i MedSimNorge, 5. juni 2025</h3>
+					<span class="card-link">Les referatet (PDF) <span aria-hidden="true">↗</span></span>
+				</a>
+				<a class="card" href="/documents/referat-valg-2024.pdf">
+					<h3>Valg i MedSimNorge, 17. desember 2024</h3>
+					<span class="card-link">Les referatet (PDF) <span aria-hidden="true">↗</span></span>
+				</a>
+				<a class="card" href="/documents/referat-arsmote-2024.pdf">
+					<h3>Årsmøtet i MedSimNorge, 30. mai 2024</h3>
+					<span class="card-link">Les referatet (PDF) <span aria-hidden="true">↗</span></span>
+				</a>
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="more-about">
+			<h2 id="more-about" class="section-heading">Les mer om MedSimNorge</h2>
+			<div class="card-grid">
+				<a class="card" href="/historie/">
+					<h3>Historie</h3>
+					<p>Hvordan det nasjonale nettverket ble etablert.</p>
+					<span class="card-link">Les historien <span aria-hidden="true">→</span></span>
+				</a>
+				<a class="card" href="/mandat/">
+					<h3>Mandat</h3>
+					<p>Nettverkets formål, oppgaver og organisering.</p>
+					<span class="card-link">Les mandatet <span aria-hidden="true">→</span></span>
+				</a>
+				<a class="card" href="/vedtekter/">
+					<h3>Vedtekter</h3>
+					<p>Rammer for styringsgruppen og årsmøtet.</p>
+					<span class="card-link">Les vedtektene <span aria-hidden="true">→</span></span>
+				</a>
+			</div>
+		</section>
+	</main>
+</SiteLayout>
+
+<style>
+	.board-section {
+		padding-bottom: 0;
+	}
+
+	.board-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+		gap: 1rem;
+	}
+
+	.board-card {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr);
+		align-items: start;
+		gap: 1rem;
+		padding: 1.25rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+	}
+
+	.board-photo {
+		width: 5rem;
+		height: 5rem;
+		border-radius: 50%;
+		background: var(--color-surface-soft);
+		object-fit: cover;
+	}
+
+	.board-card h3 {
+		margin: 0;
+		font-size: 1.05rem;
+		font-weight: 750;
+		line-height: 1.3;
+	}
+
+	.board-role,
+	.board-org {
+		margin: 0.3rem 0 0;
+		color: var(--color-muted);
+		font-size: 0.92rem;
+	}
+
+	.board-role {
+		color: var(--color-ink-soft);
+		font-weight: 650;
+	}
+
+	.board-details {
+		margin: 0.7rem 0;
+		padding-left: 1rem;
+		color: var(--color-muted);
+		font-size: 0.9rem;
+	}
+
+	.board-contact {
+		margin: 0.45rem 0 0;
+		color: var(--color-muted);
+		font-size: 0.9rem;
+	}
+
+	.board-contact a {
+		color: var(--color-link);
+		font-size: 0.9rem;
+		overflow-wrap: anywhere;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.minutes-section {
+		padding-bottom: 0;
+	}
+</style>

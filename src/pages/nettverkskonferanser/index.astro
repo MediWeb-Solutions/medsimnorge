@@ -1,0 +1,32 @@
+---
+import PageIntro from '../../components/PageIntro.astro';
+import { conferenceArchive } from '../../data/conferences';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Nettverkskonferanser"
+	description="Informasjon om kommende og tidligere nettverkskonferanser i MedSimNorge."
+>
+	<main id="main" class="container section">
+		<PageIntro
+			title="Nettverkskonferanser"
+			description="Hvert år arrangeres en nettverkskonferanse i MedSimNorge. Vertskapet går på rundgang mellom fagmiljøer i Norge."
+		/>
+		<ol class="conference-list">
+			{conferenceArchive.map((conference) => (
+				<li>
+					<span class="conference-year">{conference.year}</span>
+					<div>
+						{conference.href ? (
+							<a href={conference.href}>Nettverkskonferansen {conference.year}</a>
+						) : (
+							<strong>Nettverkskonferansen {conference.year}</strong>
+						)}
+						<p>{conference.location}</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</main>
+</SiteLayout>

@@ -1,0 +1,29 @@
+---
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = 'Styringsgruppen for det nasjonale nettverket for simulering i helsetjenesten.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="no">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#ffffff" />
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/png" href="/images/medsimnorge-favicon.png" />
+		<title>{title} | MedSimNorge</title>
+	</head>
+	<body>
+		<SiteHeader />
+		<slot />
+		<SiteFooter />
+	</body>
+</html>

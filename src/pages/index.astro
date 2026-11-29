@@ -1,16 +1,95 @@
 ---
+import ButtonLink from '../components/ButtonLink.astro';
+import { conferencePages } from '../data/conferences';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const today = new Date().toISOString().slice(0, 10);
+const upcomingConference =
+	[...conferencePages]
+		.filter((conference) => conference.startDate >= today)
+		.sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
+const latestConference = [...conferencePages].sort((a, b) =>
+	b.startDate.localeCompare(a.startDate),
+)[0];
+const featuredConference = upcomingConference ?? latestConference;
+const conferenceLabel = upcomingConference ? 'Neste konferanse' : 'Sist arrangert';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<SiteLayout
+	title="Hjem"
+	description={`MedSimNorge er styringsgruppen for det nasjonale nettverket for simulering i helsetjenesten. ${conferenceLabel}: ${featuredConference.title}.`}
+>
+	<main id="main">
+		<section class="container hero" aria-labelledby="home-title">
+			<div>
+				<h1 id="home-title">{featuredConference.title}</h1>
+				<p class="hero-copy">
+					Styringsgruppen for det nasjonale nettverket for simulering i helsetjenesten.
+				</p>
+				<div class="hero-actions">
+					<ButtonLink href={`/nettverkskonferanser/${featuredConference.slug}/`}>
+						Mer om {featuredConference.title}
+					</ButtonLink>
+					<ButtonLink href="/om-oss/" variant="secondary">Om MedSimNorge</ButtonLink>
+				</div>
+				{!featuredConference.image && (
+					<p class="hero-event-meta">
+						<strong>{conferenceLabel}:</strong> {featuredConference.dates} · {featuredConference.location}
+					</p>
+				)}
+			</div>
+			{featuredConference.image && (
+				<figure class="hero-image">
+					<img
+						src={featuredConference.image.src}
+						alt={featuredConference.image.alt}
+						width="427"
+						height="201"
+						fetchpriority="high"
+					/>
+					<figcaption class="hero-caption">
+						<div>
+							<span class="hero-caption-label">{conferenceLabel}</span>
+							<strong>{featuredConference.dates}</strong>
+						</div>
+						<span class="hero-caption-place">{featuredConference.location}</span>
+					</figcaption>
+				</figure>
+			)}
+		</section>
+
+		<section class="section section--soft">
+			<div class="container">
+				<h2 class="section-heading">Simulering på tvers av helsetjeneste og utdanning</h2>
+				<p class="section-copy">
+					Sammen styrker vi læring og pasientsikkerhet. MedSimNorge bygger nettverk mellom fagmiljøer
+					som bruker simulering i helsetjenesten og helseutdanningene. Vi legger til rette for samarbeid,
+					erfaringsdeling og en årlig nasjonal nettverkskonferanse.
+				</p>
+				<div class="card-grid home-cards">
+					<a class="card" href="/om-oss/">
+						<h3>Om MedSimNorge</h3>
+						<p>Les om styringsgruppen, mandatet og nettverket.</p>
+						<span class="card-link">Bli kjent med oss <span aria-hidden="true">→</span></span>
+					</a>
+					<a class="card" href="/nettverkskonferanser/">
+						<h3>Nettverkskonferanser</h3>
+						<p>Finn informasjon om årets konferanse og tidligere samlinger.</p>
+						<span class="card-link">Se konferansene <span aria-hidden="true">→</span></span>
+					</a>
+					<a class="card" href="/kontakt/">
+						<h3>Kontakt oss</h3>
+						<p>Ta kontakt med den sittende styringsgruppen.</p>
+						<span class="card-link">Kontakt MedSimNorge <span aria-hidden="true">→</span></span>
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</SiteLayout>
+
+<style>
+	.home-cards {
+		margin-top: 2rem;
+	}
+</style>

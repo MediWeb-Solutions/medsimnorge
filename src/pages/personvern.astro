@@ -1,0 +1,28 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="Personvernerklæring">
+	<main id="main" class="container section">
+		<PageIntro title="Personvernerklæring" />
+		<div class="prose">
+			<h2>Eier</h2>
+			<p>
+				Domenet medsimnorge.no er hjemmeområdet til Styringsgruppen for det nasjonale nettverket
+				for simulering i helsetjenesten. Domenet administreres av MediWeb Solutions.
+			</p>
+			<h2>Personlige data</h2>
+			<p>
+				Den eksisterende nettsidens personvernerklæring opplyser at analyseverktøy følger
+				personvernforordningen (GDPR), at personlige data ikke samles inn, og at det ikke brukes
+				informasjonskapsler.
+			</p>
+			<p>
+				Denne Astro-versjonen har foreløpig ikke lagt inn analyseverktøy eller sporingskapsler.
+				Personvernerklæringen må kontrolleres mot endelig analyse- og driftsoppsett før
+				produksjonssetting.
+			</p>
+		</div>
+	</main>
+</SiteLayout>

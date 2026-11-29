@@ -1,0 +1,266 @@
+---
+import { navigation } from '../data/navigation';
+---
+
+<a class="skip-link" href="#main">Hopp til hovedinnhold</a>
+<header class="site-header">
+	<div class="container header-inner">
+		<a class="brand" href="/" aria-label="MedSimNorge – til forsiden">
+			<img src="/images/medsimnorge-logo.avif" alt="" width="48" height="48" />
+			<span>MedSimNorge</span>
+		</a>
+
+		<nav class="desktop-nav" aria-label="Hovedmeny">
+			<ul>
+				{navigation.map((item) => (
+					<li>
+						{item.children ? (
+							<details class="nav-group">
+								<summary>
+									{item.label}
+									<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4" /></svg>
+								</summary>
+								<ul class="nav-dropdown">
+									{item.children.map((child) => (
+										<li><a href={child.href}>{child.label}</a></li>
+									))}
+								</ul>
+							</details>
+						) : (
+							<a href={item.href}>{item.label}</a>
+						)}
+					</li>
+				))}
+			</ul>
+		</nav>
+
+		<details class="mobile-menu">
+			<summary aria-label="Hovedmeny">
+				<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+			</summary>
+			<nav aria-label="Hovedmeny">
+				<ul>
+					{navigation.map((item) => (
+						<li>
+							<a href={item.href}>{item.label}</a>
+							{item.children && (
+								<ul class="mobile-subnav">
+									{item.children.filter((child) => child.href !== item.href).map((child) => (
+										<li><a href={child.href}>{child.label}</a></li>
+									))}
+								</ul>
+							)}
+						</li>
+					))}
+				</ul>
+			</nav>
+		</details>
+	</div>
+</header>
+
+<style>
+	.skip-link {
+		position: absolute;
+		z-index: 100;
+		top: 0.75rem;
+		left: 0.75rem;
+		padding: 0.75rem 1rem;
+		transform: translateY(-160%);
+		border-radius: var(--radius-sm);
+		background: var(--color-ink);
+		color: white;
+	}
+
+	.skip-link:focus {
+		transform: translateY(0);
+	}
+
+	.site-header {
+		position: sticky;
+		z-index: 20;
+		top: 0;
+		border-bottom: 1px solid var(--color-border);
+		background: rgb(255 255 255 / 94%);
+		backdrop-filter: blur(12px);
+	}
+
+	.header-inner {
+		display: flex;
+		min-height: 5rem;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+	}
+
+	.brand {
+		display: inline-flex;
+		flex: 0 0 auto;
+		align-items: center;
+		gap: 0.75rem;
+		color: var(--color-ink);
+		font-size: 1.25rem;
+		font-weight: 750;
+		letter-spacing: -0.035em;
+	}
+
+	.brand img {
+		width: 3rem;
+		height: 3rem;
+		border-radius: 0.3rem;
+		object-fit: cover;
+	}
+
+	.desktop-nav {
+		display: none;
+	}
+
+	.desktop-nav > ul,
+	.desktop-nav > ul > li {
+		display: flex;
+		align-items: center;
+	}
+
+	.desktop-nav > ul {
+		gap: 0.2rem;
+	}
+
+	.desktop-nav a,
+	.nav-group > summary {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.65rem 0.8rem;
+		border-radius: var(--radius-sm);
+		color: var(--color-ink-soft);
+		font-size: 0.92rem;
+		font-weight: 550;
+		cursor: pointer;
+	}
+
+	.desktop-nav a:hover,
+	.nav-group > summary:hover {
+		background: var(--color-surface-soft);
+		color: var(--color-ink);
+	}
+
+	.nav-group {
+		position: relative;
+	}
+
+	.nav-group > summary {
+		list-style: none;
+	}
+
+	.nav-group > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.nav-group > summary svg {
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.6;
+	}
+
+	.nav-dropdown {
+		position: absolute;
+		top: calc(100% + 0.25rem);
+		left: 0;
+		display: grid;
+		min-width: 15rem;
+		gap: 0.2rem;
+		padding: 0.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: white;
+		box-shadow: var(--shadow-card);
+	}
+
+	.nav-dropdown a {
+		width: 100%;
+	}
+
+	.mobile-menu {
+		position: relative;
+	}
+
+	.mobile-menu > summary {
+		display: grid;
+		width: 2.75rem;
+		height: 2.75rem;
+		place-items: center;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
+		color: var(--color-ink);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.mobile-menu > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.mobile-menu > summary svg {
+		width: 1.4rem;
+		height: 1.4rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-width: 1.7;
+	}
+
+	.mobile-menu nav {
+		position: absolute;
+		top: calc(100% + 0.75rem);
+		right: 0;
+		width: min(20rem, calc(100vw - 2rem));
+		max-height: calc(100vh - 7rem);
+		overflow-y: auto;
+		padding: 0.75rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: white;
+		box-shadow: var(--shadow-card);
+	}
+
+	.mobile-menu nav > ul {
+		display: grid;
+		gap: 0.3rem;
+	}
+
+	.mobile-menu nav a {
+		display: block;
+		padding: 0.7rem 0.75rem;
+		border-radius: var(--radius-sm);
+		color: var(--color-ink);
+	}
+
+	.mobile-menu nav a:hover {
+		background: var(--color-surface-soft);
+	}
+
+	.mobile-subnav {
+		margin: 0 0 0.35rem 0.75rem;
+		padding-left: 0.75rem;
+		border-left: 1px solid var(--color-border);
+	}
+
+	.mobile-subnav a {
+		color: var(--color-muted) !important;
+		font-size: 0.92rem;
+	}
+
+	@media (min-width: 58rem) {
+		.desktop-nav {
+			display: block;
+		}
+
+		.mobile-menu {
+			display: none;
+		}
+	}
+</style>
