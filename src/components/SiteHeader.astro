@@ -1,5 +1,10 @@
 ---
 import { navigation } from '../data/navigation';
+
+const currentPath = Astro.url.pathname;
+const isCurrent = (href: string) => currentPath === href;
+const isActiveSection = (href: string) =>
+	href !== '/' && currentPath.startsWith(href);
 ---
 
 <a class="skip-link" href="#main">Hopp til hovedinnhold</a>
@@ -16,18 +21,31 @@ import { navigation } from '../data/navigation';
 					<li>
 						{item.children ? (
 							<details class="nav-group">
-								<summary>
+								<summary
+									aria-expanded="false"
+									data-current={
+										isActiveSection(item.href) || item.children.some((child) => isCurrent(child.href))
+											? 'true'
+											: undefined
+									}
+								>
 									{item.label}
 									<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4" /></svg>
 								</summary>
 								<ul class="nav-dropdown">
 									{item.children.map((child) => (
-										<li><a href={child.href}>{child.label}</a></li>
+										<li>
+											<a href={child.href} aria-current={isCurrent(child.href) ? 'page' : undefined}>
+												{child.label}
+											</a>
+										</li>
 									))}
 								</ul>
 							</details>
 						) : (
-							<a href={item.href}>{item.label}</a>
+							<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+								{item.label}
+							</a>
 						)}
 					</li>
 				))}
@@ -35,18 +53,29 @@ import { navigation } from '../data/navigation';
 		</nav>
 
 		<details class="mobile-menu">
-			<summary aria-label="Hovedmeny">
-				<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+			<summary aria-label="Åpne hovedmeny" aria-expanded="false" aria-controls="mobile-navigation">
+				<svg class="menu-icon menu-icon--open" aria-hidden="true" viewBox="0 0 24 24">
+					<path d="M4 6h16M4 12h16M4 18h16" />
+				</svg>
+				<svg class="menu-icon menu-icon--close" aria-hidden="true" viewBox="0 0 24 24">
+					<path d="m6 6 12 12M18 6 6 18" />
+				</svg>
 			</summary>
-			<nav aria-label="Hovedmeny">
+			<nav id="mobile-navigation" aria-label="Hovedmeny">
 				<ul>
 					{navigation.map((item) => (
 						<li>
-							<a href={item.href}>{item.label}</a>
+							<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+								{item.label}
+							</a>
 							{item.children && (
 								<ul class="mobile-subnav">
 									{item.children.filter((child) => child.href !== item.href).map((child) => (
-										<li><a href={child.href}>{child.label}</a></li>
+										<li>
+											<a href={child.href} aria-current={isCurrent(child.href) ? 'page' : undefined}>
+												{child.label}
+											</a>
+										</li>
 									))}
 								</ul>
 							)}
@@ -57,6 +86,65 @@ import { navigation } from '../data/navigation';
 		</details>
 	</div>
 </header>
+
+<script>
+	const header = document.querySelector<HTMLElement>('.site-header');
+
+	if (header) {
+		const menus = Array.from(
+			header.querySelectorAll<HTMLDetailsElement>('details.nav-group, details.mobile-menu'),
+		);
+
+		const closeMenus = (except?: HTMLDetailsElement) => {
+			menus.forEach((menu) => {
+				if (menu !== except) menu.open = false;
+			});
+		};
+
+		const syncMenuState = (menu: HTMLDetailsElement) => {
+			const summary = menu.querySelector('summary');
+			if (!summary) return;
+
+			summary.setAttribute('aria-expanded', String(menu.open));
+			if (menu.classList.contains('mobile-menu')) {
+				summary.setAttribute('aria-label', menu.open ? 'Lukk hovedmeny' : 'Åpne hovedmeny');
+			}
+		};
+
+		menus.forEach((menu) => {
+			syncMenuState(menu);
+			menu.addEventListener('toggle', () => {
+				syncMenuState(menu);
+				if (menu.open && menu.classList.contains('nav-group')) closeMenus(menu);
+			});
+		});
+
+		document.addEventListener('click', (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+
+			if (!header.contains(target) || !target.closest('details.nav-group, details.mobile-menu')) {
+				closeMenus();
+			}
+
+			if (target.closest('.desktop-nav a, .mobile-menu nav a')) closeMenus();
+		});
+
+		header.addEventListener('keydown', (event) => {
+			if (event.key !== 'Escape') return;
+
+			const target = event.target;
+			const openMenu = menus.find((menu) => menu.open && target instanceof Node && menu.contains(target));
+			if (!openMenu) return;
+
+			event.preventDefault();
+			closeMenus();
+			openMenu.querySelector('summary')?.focus();
+		});
+
+		window.matchMedia('(min-width: 58rem)').addEventListener('change', () => closeMenus());
+	}
+</script>
 
 <style>
 	.skip-link {
@@ -114,6 +202,18 @@ import { navigation } from '../data/navigation';
 		display: none;
 	}
 
+	.desktop-nav ul,
+	.mobile-menu nav ul {
+		list-style: none;
+	}
+
+	.desktop-nav > ul,
+	.nav-dropdown,
+	.mobile-menu nav > ul {
+		margin: 0;
+		padding: 0;
+	}
+
 	.desktop-nav > ul,
 	.desktop-nav > ul > li {
 		display: flex;
@@ -152,6 +252,11 @@ import { navigation } from '../data/navigation';
 		list-style: none;
 	}
 
+	.nav-group > summary[data-current="true"] {
+		background: var(--color-surface-soft);
+		color: var(--color-link);
+	}
+
 	.nav-group > summary::-webkit-details-marker {
 		display: none;
 	}
@@ -164,6 +269,11 @@ import { navigation } from '../data/navigation';
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		stroke-width: 1.6;
+		transition: transform 160ms ease;
+	}
+
+	.nav-group[open] > summary svg {
+		transform: rotate(180deg);
 	}
 
 	.nav-dropdown {
@@ -211,6 +321,18 @@ import { navigation } from '../data/navigation';
 		stroke: currentColor;
 		stroke-linecap: round;
 		stroke-width: 1.7;
+	}
+
+	.mobile-menu > summary .menu-icon--close {
+		display: none;
+	}
+
+	.mobile-menu[open] > summary .menu-icon--open {
+		display: none;
+	}
+
+	.mobile-menu[open] > summary .menu-icon--close {
+		display: block;
 	}
 
 	.mobile-menu nav {

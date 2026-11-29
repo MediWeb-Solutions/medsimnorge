@@ -1,0 +1,17 @@
+---
+import posterContent from '../data/legacy-content/posterpresentasjoner-2022.html?raw';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Posterpresentasjoner fra 2022"
+	description="Posterpresentasjoner og informasjon fra Nettverkskonferansen 2022."
+>
+	<main id="main" class="container section">
+		<p class="breadcrumbs">
+			<a href="/nettverkskonferanser/nettverkskonferansen-2022/">Nettverkskonferansen 2022</a>
+			/ Posterpresentasjoner
+		</p>
+		<article class="prose legacy-content" set:html={posterContent} />
+	</main>
+</SiteLayout>

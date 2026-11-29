@@ -23,7 +23,10 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 						) : (
 							<strong>Nettverkskonferansen {conference.year}</strong>
 						)}
-						<p>{conference.location}</p>
+						<p>
+							{conference.location}
+							{conference.dates && ` · ${conference.dates}`}
+						</p>
 					</div>
 				</li>
 			))}

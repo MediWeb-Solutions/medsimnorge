@@ -1,0 +1,17 @@
+---
+import presentationContent from '../data/legacy-content/innhold-fra-nettverkskonferansen-2021.html?raw';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Innhold fra Nettverkskonferansen 2021"
+	description="Presentasjoner og kontaktinformasjon fra Nettverkskonferansen 2021."
+>
+	<main id="main" class="container section">
+		<p class="breadcrumbs">
+			<a href="/nettverkskonferanser/nettverkskonferansen-2021/">Nettverkskonferansen 2021</a>
+			/ Presentasjoner
+		</p>
+		<article class="prose legacy-content" set:html={presentationContent} />
+	</main>
+</SiteLayout>

@@ -70,7 +70,8 @@ export const boardMembers: BoardMember[] = [
 		organization: 'Finnmarkssykehuset',
 		details: [
 			'Ambulansefagarbeider ved Finnmarkssykehuset, Alta bilambulanse',
-			'Første-BEST-veileder og fasilitator i akuttmedisinkurs',
+			'Første-BEST-veileder',
+			'Aktiv som fasilitator i akuttmedisinkurs for Lis1- og legevaktpersonell',
 		],
 		image: '/images/board/geir-joran-sara.jpg',
 		email: 'geir.joran.sara@gmail.com',

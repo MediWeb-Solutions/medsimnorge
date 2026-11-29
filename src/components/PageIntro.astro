@@ -20,10 +20,12 @@ const { title, description } = Astro.props;
 
 	.page-intro h1 {
 		margin: 0;
-		font-size: clamp(2.4rem, 6vw, 4.5rem);
+		font-size: clamp(2rem, 6vw, 4.5rem);
 		font-weight: 800;
 		letter-spacing: -0.04em;
 		line-height: 1;
+		hyphens: auto;
+		overflow-wrap: anywhere;
 	}
 
 	.page-description {

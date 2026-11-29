@@ -275,6 +275,53 @@ a.card:hover {
 	color: var(--color-ink);
 }
 
+.legacy-content h1 {
+	width: min(var(--content-width), calc(100vw - 2.5rem));
+	max-width: none;
+	margin: 0 0 2rem;
+	color: var(--color-ink);
+	font-size: clamp(2rem, 4vw, 4.5rem);
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	line-height: 1;
+	hyphens: auto;
+	overflow-wrap: anywhere;
+}
+
+.legacy-content img {
+	height: auto;
+	margin-block: 1.5em;
+	border-radius: var(--radius-sm);
+}
+
+.legacy-content iframe {
+	width: 100%;
+	max-width: 100%;
+	aspect-ratio: 16 / 9;
+	height: auto;
+	border: 0;
+	border-radius: var(--radius-md);
+}
+
+.legacy-content a {
+	overflow-wrap: anywhere;
+}
+
+.legacy-content table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+}
+
+.legacy-content th,
+.legacy-content td {
+	padding: 0.65rem 0.8rem;
+	border: 1px solid var(--color-border);
+	text-align: left;
+	vertical-align: top;
+}
+
 .breadcrumbs {
 	margin-bottom: 1.4rem;
 	color: var(--color-muted);

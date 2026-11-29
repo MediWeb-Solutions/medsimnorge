@@ -6,10 +6,13 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 const today = new Date().toISOString().slice(0, 10);
 const upcomingConference =
 	[...conferencePages]
-		.filter((conference) => conference.startDate >= today)
-		.sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
+		.filter((conference) => conference.startDate && conference.startDate >= today)
+		.sort((a, b) => {
+			if (!a.startDate || !b.startDate) return 0;
+			return a.startDate.localeCompare(b.startDate);
+		})[0];
 const latestConference = [...conferencePages].sort((a, b) =>
-	b.startDate.localeCompare(a.startDate),
+	b.year - a.year,
 )[0];
 const featuredConference = upcomingConference ?? latestConference;
 const conferenceLabel = upcomingConference ? 'Neste konferanse' : 'Sist arrangert';
@@ -32,7 +35,7 @@ const conferenceLabel = upcomingConference ? 'Neste konferanse' : 'Sist arranger
 					</ButtonLink>
 					<ButtonLink href="/om-oss/" variant="secondary">Om MedSimNorge</ButtonLink>
 				</div>
-				{!featuredConference.image && (
+				{!featuredConference.image && featuredConference.dates && (
 					<p class="hero-event-meta">
 						<strong>{conferenceLabel}:</strong> {featuredConference.dates} · {featuredConference.location}
 					</p>
