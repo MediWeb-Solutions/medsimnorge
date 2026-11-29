@@ -36,8 +36,10 @@ import { navigation } from '../data/navigation';
 	.footer-inner {
 		display: grid;
 		gap: 1.75rem;
+		justify-items: center;
 		padding-top: 3rem;
 		padding-bottom: 1.5rem;
+		text-align: center;
 	}
 
 	.footer-main {
@@ -67,10 +69,18 @@ import { navigation } from '../data/navigation';
 		line-height: 1.7;
 	}
 
+	.site-footer nav {
+		width: 100%;
+	}
+
 	.site-footer nav ul {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 0.5rem 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
 	.site-footer nav a,
